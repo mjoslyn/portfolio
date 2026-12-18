@@ -89,7 +89,9 @@ a{color:inherit}
 .titleblock dd{font-size:.84rem;font-variation-settings:"wdth" 100,"wght" 600;margin-top:.1rem}
 .titleblock--flag dd{
   background:linear-gradient(var(--yellow),var(--yellow)) no-repeat left center/100% .95em;
-  display:inline-block;padding:0 .2em;
+  /* inline + clone so the highlighter bar repeats on each wrapped line */
+  display:inline;padding:0 .2em;line-height:1.5;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 
 .legend__head{
@@ -120,6 +122,8 @@ h1 .yell{
 .hero__lede{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:38ch;margin-top:1.6rem;line-height:1.45}
 .hero__specs{margin-top:2rem;border-top:2px solid var(--ink)}
 .hero__specs div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--rule-soft);font-size:.92rem}
+.hero__specs a.ln{color:var(--blue);text-decoration:none;border-bottom:1px solid currentColor}
+.hero__specs a.ln:hover{color:var(--oxide)}
 .hero__specs dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-top:.28rem}
 
 /* ── section heads ─────────────────────────────────────── */
@@ -137,7 +141,7 @@ h1 .yell{
 /* ── entries ───────────────────────────────────────────── */
 .entry{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.5rem);padding-block:clamp(1.5rem,4vh,2.8rem);border-bottom:1px solid var(--rule)}
 .entry:last-child{border-bottom:0}
-.shot{display:block;position:relative;background:var(--panel);border:1px solid var(--rule);padding:.55rem;transition:border-color .25s,background .25s}
+.shot{display:block;align-self:start;position:relative;background:var(--panel);border:1px solid var(--rule);padding:.55rem;transition:border-color .25s,background .25s}
 .entry:hover .shot{border-color:var(--ink);background:var(--panel-2)}
 .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;filter:grayscale(.22) contrast(1.03)}
 .shot__stamp{
@@ -237,6 +241,10 @@ h1 .yell{
   .caps td{border-bottom:0;padding:0}
   .caps td:first-child{margin-bottom:.15rem}
   .caps td:last-child{font-size:.9rem}
+  /* a block-level table shrinks its caption to the first column; give it the full width */
+  .caps caption{display:block}
+  .hero__specs div{grid-template-columns:5.6rem 1fr;gap:.8rem}
+  .spec div{grid-template-columns:5.6rem 1fr;gap:.8rem}
 }
 
 @media(prefers-reduced-motion:reduce){
